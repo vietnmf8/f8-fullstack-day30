@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <form id="form">
+            <input
+                type="text"
+                id="title"
+                placeholder="Nhập tiêu đề ..."
+                name="title"
+            />
+            <br />
+            <textarea name="description" id="desc" placeholder="ab"> </textarea>
+            <br />
+            <button type="submit">Create</button>
+        </form>
+        <!-- Nhúng link CDN Axios -->
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+        <script>
+            const form = document.querySelector("#form");
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+               
+                const values = Object.fromEntries(new FormData(form));
+
+                axios
+                    .post("http://localhost:3000/posts", values) // tự động stringify
+                    .then((res) => {
+                        const newPost = res.data;
+                        // location.assign(`./post-detail.html?id=${newPost.id}`);
+                    });
+
+                /* Payload: Khi bắn method POST, PUT, PATCH mà đính kèm body => sinh ra tab Payload -> chính là cục dữ liệu chúng ta gửi đi. POST trả về response trả về tài nguyên vừa được tạo -> status 201
+                POST: tạo ra state(dữ liệu) và kèm theo side effects(tác dụng  phụ không mong muốn - thay đổi database, hành đồng post thay đổi trực tiếp dữ liệu database)
+
+                DELETE: trả về 204 là được, tức là gửi request nhưng không cần response
+                */    
+            });
+        </script>
+    </body>
+</html>

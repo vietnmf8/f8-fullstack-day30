@@ -1,0 +1,21 @@
+{
+  "posts": [
+    {
+      "id": "754a",
+      "title": "Tiêu đề 3",
+      "description": "Mô tả của bài đăng 3",
+      "views_count": 20
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "content": "Hello!"
+    },
+    {
+      "id": "2",
+      "content": "Hi!"
+    }
+  ],
+  "users": []
+}

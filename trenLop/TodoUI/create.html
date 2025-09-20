@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <form id="form" action="">
+            <input
+                type="text"
+                id="title"
+                placeholder="Nhập tiêu đề ..."
+                name="title"
+            />
+            <br />
+            <textarea name="description" id="desc" placeholder="ab"> </textarea>
+            <br />
+            <button>Create</button>
+        </form>
+
+        <script>
+            /* 
+                Cách nhận dữ liệu của tất cả các trường
+                B1: Đặt thuộc tính "name" là tên key của dữ liệu bạn muốn lấy trong db.json (trong các thẻ input, textarea, select option) 
+
+                B2: Dùng Object.fromEntries
+                    + Entries: Là cấu trúc dữ liệu (mảng lồng mảng) được chuyển đổi từ Object
+                    VD: {name: "Nguyen Van A", age: 18}
+                    => Chuyển sang entries: Chuyển sang một mảng , trong đó các cặp key - value sẽ chuyển thành một mảng con
+                    [
+                        ['name', 'Nguyen Van A'], ['age', 18]
+                    ]
+                
+                - Object.entries({name: "Nguyen Van A", age: 18}): Nhận đầu vào là object -> chuyển sang entries.
+                - Object.fromEntries(Object.entries({name: "Nguyen Van A", age: 18})): Nhận đầu vào là entries -> chuyển sang object
+
+
+            */
+            const form = document.querySelector("#form");
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                // Phương thức formData() truyền vào phần tử DOM form -> trả rả object -> object này lại có phương thức chuyển sang entries -> sau đó ta truyền vào fromEntries để truyền từ entries sang object
+                // Và formData chứa tất cả các dạng input, textarea,select-option có thuộc tính "name" ở trong đó
+                // Nếu có thuộc tính disable ở trong thẻ, thì formData sẽ khong lấy
+                const values = Object.fromEntries(new FormData(form));
+                
+
+                /* Response trả về chính là dữ liệu chúng ta tạo mới */
+                fetch('http://localhost:3000/posts', {
+                    method: "POST", // phương thức
+                    headers: {
+                        'Content-Type': 'application/json' // nói rằng  tôi gửi đi body có định dạng JSON đấy! 
+                    },
+                    body: JSON.stringify(values) // Chuyển sang JSON
+                }).then(res => res.json()).then(newPost => {
+                    // Chuyển sang trang chi tiết
+                    location.assign(`./post-detail.html?id=${newPost.id}`)
+                })
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <h1 id="title">Post detail</h1>
+        <p id="desc"></p>
+        <p id="views"></p>
+        <script>
+            const params = new URLSearchParams(location.search);
+            const id = params.get("id");
+            
+            const title = document.querySelector('#title');
+            const desc = document.querySelector('#desc');
+            const views = document.querySelector('#views');
+
+            fetch(`http://localhost:3000/posts/${id}`)
+                .then((res) => res.json())
+                .then((post) => {
+                    title.textContent = post.title;
+                    desc.textContent = post.description
+                    views.textContent = post.views_count
+                });
+        </script>
+    </body>
+</html>

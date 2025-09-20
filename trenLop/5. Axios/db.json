@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "id": "754a",
+      "title": "Tiêu đề 3",
+      "description": "Mô tả của bài đăng 3",
+      "views_count": 20
+    },
+    {
+      "id": "755b",
+      "title": "Tiêu đề 4",
+      "description": "Mô tả của bài đăng 4",
+      "views_count": 30
+    },
+    {
+      "id": "6a13",
+      "title": "Tiêu đề 5",
+      "description": "Mô tả của bài đăng 5",
+      "views_count": 30
+    },
+    {
+      "id": "02c8",
+      "title": "Tiêu đề 6",
+      "description": "Mô tả của bài đăng 6",
+      "views_count": 30
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "content": "Hello!"
+    },
+    {
+      "id": "2",
+      "content": "Hi!"
+    }
+  ],
+  "users": []
+}
