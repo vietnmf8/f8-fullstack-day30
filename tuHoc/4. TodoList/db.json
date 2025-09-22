@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "id": "6a7b",
+      "title": "Học ExpressJs Pro",
+      "completed": false
+    },
+    {
+      "id": "77c5",
+      "title": "Rửa bát",
+      "completed": false
+    },
+    {
+      "id": "eb33",
+      "title": "Quét nhà",
+      "completed": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+	"info": {
+		"_postman_id": "e4b16af8-91c4-4aef-8d3d-9edd7a794349",
+		"name": "Todo API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48572658",
+		"_collection_link": "https://vietnmf8-2160450.postman.co/workspace/vietnmf8's-Workspace~e0d247ca-4629-49b8-8041-d77e142128d7/collection/48572658-e4b16af8-91c4-4aef-8d3d-9edd7a794349?action=share&source=collection_link&creator=48572658"
+	},
+	"item": [
+		{
+			"name": "Tasks",
+			"item": [
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_API}}/tasks",
+							"host": [
+								"{{BASE_API}}"
+							],
+							"path": [
+								"tasks"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
